@@ -30,5 +30,5 @@ test('relative and root-relative links are resolved against their page and check
 });
 
 test('anchors and non-web links are skipped', () => {
-  for (const m of ['href="#main"', 'href="mailto:a@b.c"', 'href=""', "src='data:image/png;base64,xx'"]) assert.equal(resolveLink(m, 'dist/index.html'), null);
+  for (const m of ['href="#main"', 'href="mailto:a@b.c"', 'href=""', 'src=\'data:image/png;base64,xx\'']) assert.equal(resolveLink(m, 'dist/index.html'), null);
 });
