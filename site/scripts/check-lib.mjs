@@ -2,7 +2,7 @@
 
 // Paths that belong to the hub itself, plus project pages that predate the
 // manifest and are linked from the 2025 legacy pages.
-const HUB_PATHS = new Set(['', 'work', 'log', 'writing', 'about', 'shared', 'sites.json', 'minclo']);
+const HUB_PATHS = new Set(['', 'work', 'log', 'writing', 'about', 'shared', 'sites.json']);
 
 export function allowedTargets(manifest) {
   const paths = new Set(HUB_PATHS);
@@ -21,7 +21,28 @@ export function allowedTargets(manifest) {
 }
 
 /** For grep -E: sandford.systems addresses and idealase GitHub repositories. */
-export const LINK_PATTERN = '[a-z0-9.-]*sandford\\.systems(/[^"\'<> )]*)?|github\\.com/idealase/[a-z0-9._-]+';
+export const LINK_PATTERN = '[a-z0-9.-]*sandford\\.systems(/[^"\'<> )]*)?|github\\.com/idealase/[a-z0-9._-]+|(href|src|action)=("[^"]*"|\'[^\']*\')';
+
+const HUB_ORIGIN = 'https://www.sandford.systems/';
+
+/**
+ * Turn one extracted match into an absolute URL to check. Attribute matches
+ * (href="..." and friends) are resolved against the page they appear on, so a
+ * relative or root-relative link to an unlisted project is checked like any
+ * other. Returns null for links that cannot point at a site (anchors, mailto).
+ */
+export function resolveLink(match, distFile) {
+  const attr = /^(?:href|src|action)=["'](.*)["']$/i.exec(match);
+  if (!attr) return match;
+  const value = attr[1].trim();
+  if (value === '' || value.startsWith('#') || /^(?:mailto|tel|sms|javascript|data|blob):/i.test(value)) return null;
+  const page = new URL(distFile.replace(/^dist\//, ''), HUB_ORIGIN);
+  try {
+    return new URL(value, page).href;
+  } catch {
+    return null;
+  }
+}
 
 const SANDFORD = /\b[a-z0-9.-]*sandford\.systems/gi;
 const PATH = /^\/[^\s"'<>)\]]*/;
@@ -37,7 +58,7 @@ export function findViolations(text, allowed) {
       continue;
     }
     if (host === 'www.sandford.systems' || host === 'sandford.systems') {
-      const first = (path ?? '/').split('/')[1].split(/[?#]/)[0].toLowerCase();
+      const first = (path ?? '/').split('/')[1].split(/[?#]/)[0].toLowerCase().replace(/\.html$/, '');
       if (!allowed.paths.has(first)) out.add(`${host}/${first}`);
     }
   }

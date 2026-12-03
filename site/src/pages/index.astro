@@ -55,7 +55,7 @@ const latest = chapters[0];
 <script is:inline>
   // The old site used hash routes (/#/sites). Send those links to their new homes.
   (function () {
-    var map = { '#/sites': '/work/', '#/apps': '/work/', '#/about': '/about/', '#/development': '/log/', '#/documents': '/writing/', '#/bucket-flow': 'https://www.sandford.systems/bucket-flow-calculus/' };
+    var map = { '#/sites': '/work/', '#/apps': '/work/', '#/about': '/about/', '#/development': '/log/', '#/documents': '/writing/', '#/login': '/login.html', '#/bucket-flow': 'https://www.sandford.systems/bucket-flow-calculus/' };
     var h = location.hash;
     if (h.indexOf('#/') === 0) location.replace(map[h] || '/');
   })();

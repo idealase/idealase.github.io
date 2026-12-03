@@ -7,11 +7,14 @@
 // simply absent from the manifest, so this check catches them without the
 // public repository ever having to name them.
 //
+// Relative and root-relative href/src/action values are resolved against
+// their page first, so they are held to the same allowlist.
+//
 // Run from site/ after a build, with the links extracted by grep:
 //   grep -rHoiE "$(node scripts/check-dist.mjs --pattern)" dist | node scripts/check-dist.mjs
 
 import { readFile, readdir } from 'node:fs/promises';
-import { allowedTargets, findViolations, LINK_PATTERN } from './check-lib.mjs';
+import { allowedTargets, findViolations, resolveLink, LINK_PATTERN } from './check-lib.mjs';
 
 if (process.argv.includes('--pattern')) {
   process.stdout.write(LINK_PATTERN);
@@ -32,7 +35,10 @@ for (const line of input.split('\n')) {
   const at = line.indexOf(':');
   if (at < 0) continue;
   links++;
-  for (const v of findViolations(line.slice(at + 1), allowed)) problems.add(`${line.slice(0, at)}: ${v}`);
+  const file = line.slice(0, at);
+  const target = resolveLink(line.slice(at + 1), file);
+  if (!target) continue;
+  for (const v of findViolations(target, allowed)) problems.add(`${file}: ${v}`);
 }
 
 if (problems.size) {

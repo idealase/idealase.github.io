@@ -27,7 +27,9 @@ jobs:
     permissions:
       contents: read
     env:
-      LOG_TOKEN: ${{ secrets.LOG_TOKEN }}
+      # Only whether the secret exists, never the secret itself, is visible to
+      # the job. The token is handed to the one step that needs it.
+      HAS_LOG_TOKEN: ${{ secrets.LOG_TOKEN != '' }}
     defaults:
       run:
         working-directory: site
@@ -49,7 +51,9 @@ jobs:
         run: npm audit --audit-level=high
 
       - name: Refresh the Log from git history
-        if: github.event_name != 'pull_request' && env.LOG_TOKEN != ''
+        if: github.event_name != 'pull_request' && env.HAS_LOG_TOKEN == 'true'
+        env:
+          LOG_TOKEN: ${{ secrets.LOG_TOKEN }}
         run: npm run log
 
       - name: Unit tests
