@@ -1,99 +1,77 @@
 name: Website CI/CD Pipeline
 
-# Streamlined CI/CD focusing on PR automation and essential deployment
-# - PR triggers: Comprehensive checks before merge (security, tests, build validation)
-# - Push to main: Deployment only (assumes checks passed in PR)
-# This eliminates duplicate deployment workflows and race conditions
+# Builds the Astro hub in site/ and deploys it to GitHub Pages.
+# - Pull requests: audit, test, type-check, build and link guard. No deploy.
+# - Push to main, weekly schedule, manual run: the same, then deploy.
+#   The weekly run refreshes the Log from git history when the LOG_TOKEN
+#   secret (a fine-grained, read-only token) is set; otherwise the committed
+#   site/src/data/log.json is used as it is.
 
 on:
   pull_request:
     branches: [ main ]
   push:
     branches: [ main ]
-    # Only deploy on push to main, not for general CI checks
+  schedule:
+    - cron: '17 18 * * 0' # Monday 02:17 in Perth
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  security-checks:
-    name: Security Pre-checks
+  build:
+    name: Build and check the hub
     runs-on: ubuntu-latest
-    
+    permissions:
+      contents: read
+    env:
+      LOG_TOKEN: ${{ secrets.LOG_TOKEN }}
+    defaults:
+      run:
+        working-directory: site
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-        
+
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
-          cache-dependency-path: react-website/package-lock.json
-          
-      - name: Install React dependencies
-        run: |
-          cd react-website
-          npm ci
+          cache-dependency-path: site/package-lock.json
 
-      # Gate on the dependencies that ship to the browser. Build and test
-      # tooling (react-scripts, jest, eslint) is reported but not blocking:
-      # some of its transitive packages have no patched release.
-      - name: Run security audit (fail on high, shipped dependencies)
-        run: |
-          cd react-website
-          npm audit --audit-level=high --omit=dev
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Report full audit including dev tooling (non-blocking)
-        run: |
-          cd react-website
-          npm audit --audit-level=high || echo "::warning::npm audit reports high-severity issues in dev tooling; see log above"
-        
-  test:
-    name: Test React Application
-    runs-on: ubuntu-latest
-    needs: security-checks
-    
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-        
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Security audit (fail on high)
+        run: npm audit --audit-level=high
+
+      - name: Refresh the Log from git history
+        if: github.event_name != 'pull_request' && env.LOG_TOKEN != ''
+        run: npm run log
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Type check
+        run: npm run check
+
+      - name: Build and check links
+        run: npm run build
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: react-website/package-lock.json
-          
-      - name: Install React dependencies
-        run: |
-          cd react-website
-          npm ci
+          path: site/dist
 
-      - name: Run React tests
-        run: |
-          cd react-website
-          CI=true npm test -- --coverage --watchAll=false
-        continue-on-error: true
-        
-      - name: Build React application
-        run: |
-          cd react-website
-          npm run build
-
-      - name: Upload test results
-        uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: test-results
-          path: |
-            react-website/coverage/
-            react-website/build/
-          retention-days: 7
-          
   deploy:
     name: Deploy to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    needs: [security-checks, test]
-    # Only deploy on push to main branch, not on PRs
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     permissions:
       contents: read
       pages: write
@@ -101,36 +79,10 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-      
-      - name: Setup Node.js for React build
-        uses: actions/setup-node@v6
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: react-website/package-lock.json
-          
-      - name: Install React dependencies
-        run: |
-          cd react-website
-          npm ci
-          
-      - name: Build React application
-        run: |
-          cd react-website
-          npm run build
-          
       - name: Setup Pages
-        uses: actions/configure-pages@v5
-      
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: '.'
-      
+        uses: actions/configure-pages@v6
+
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,371 @@
+{
+ "generated": "2026-12-03",
+ "since": "2025-07",
+ "sites": {
+  "hub": {
+   "commits": {
+    "2026-10": 6,
+    "2026-09": 4,
+    "2026-04": 3,
+    "2026-03": 5,
+    "2026-02": 6,
+    "2026-01": 2,
+    "2025-12": 10,
+    "2025-11": 29,
+    "2025-10": 27,
+    "2025-09": 2,
+    "2025-08": 117,
+    "2025-07": 18
+   },
+   "agents": {
+    "2026-10": {
+     "claude": 4
+    },
+    "2026-09": {
+     "copilot": 2,
+     "claude": 1
+    },
+    "2026-04": {
+     "copilot": 3
+    },
+    "2026-03": {
+     "copilot": 5
+    },
+    "2026-02": {
+     "copilot": 2
+    },
+    "2025-11": {
+     "copilot": 14
+    },
+    "2025-09": {
+     "copilot": 2
+    },
+    "2025-08": {
+     "copilot": 59
+    },
+    "2025-07": {
+     "copilot": 5
+    }
+   },
+   "merged": {
+    "2026-10": 2,
+    "2026-09": 1,
+    "2026-02": 1,
+    "2026-01": 1,
+    "2025-12": 6,
+    "2025-11": 9,
+    "2025-10": 14,
+    "2025-08": 25
+   },
+   "recent": [
+    {
+     "title": "Fix npm audit failures in Security Pre-checks",
+     "merged": "2026-10-12"
+    },
+    {
+     "title": "Add Sites page with grouped links to all hosted projects",
+     "merged": "2026-10-12"
+    },
+    {
+     "title": "feat: add apps portal page with subdomain links",
+     "merged": "2026-09-01"
+    },
+    {
+     "title": "Add Bucket Flow Calculus simulator page",
+     "merged": "2025-12-30"
+    },
+    {
+     "title": "Enhance contact form messaging for user suggestions",
+     "merged": "2025-11-05"
+    }
+   ]
+  },
+  "deployfriday": {
+   "commits": {
+    "2026-12": 25,
+    "2026-11": 71
+   },
+   "agents": {
+    "2026-12": {
+     "claude": 25
+    },
+    "2026-11": {
+     "claude": 39
+    }
+   },
+   "merged": {
+    "2026-12": 25,
+    "2026-11": 63
+   },
+   "recent": [
+    {
+     "title": "Legacy mode, the gallery and the listening room load on demand",
+     "merged": "2026-12-03"
+    },
+    {
+     "title": "Opening tour: words beside the crate, and a story hook on Begin",
+     "merged": "2026-12-03"
+    },
+    {
+     "title": "On a phone, cards fold to their title; names at the edge stay whole",
+     "merged": "2026-12-03"
+    },
+    {
+     "title": "Waiting crates are drawn from copies",
+     "merged": "2026-12-03"
+    },
+    {
+     "title": "Upgrade breakpoints: levels 4 and 8 of a flow line jump",
+     "merged": "2026-12-03"
+    }
+   ]
+  },
+  "silicon-acres": {
+   "commits": {
+    "2026-10": 7,
+    "2026-09": 152
+   },
+   "agents": {
+    "2026-09": {
+     "claude": 13,
+     "copilot": 12,
+     "codex": 3
+    }
+   },
+   "merged": {
+    "2026-10": 7,
+    "2026-09": 123
+   },
+   "recent": []
+  },
+  "littlesilicon": {
+   "commits": {
+    "2026-10": 10
+   },
+   "agents": {
+    "2026-10": {
+     "claude": 6
+    }
+   },
+   "merged": {},
+   "recent": []
+  },
+  "wadandiwaugal": {
+   "commits": {
+    "2026-11": 7,
+    "2026-10": 10
+   },
+   "agents": {
+    "2026-11": {
+     "claude": 2
+    },
+    "2026-10": {
+     "claude": 7
+    }
+   },
+   "merged": {
+    "2026-11": 2,
+    "2026-10": 1
+   },
+   "recent": []
+  },
+  "wasiliconacres": {
+   "commits": {
+    "2026-10": 4
+   },
+   "agents": {},
+   "merged": {
+    "2026-10": 1
+   },
+   "recent": []
+  },
+  "bigredbrain": {
+   "commits": {
+    "2026-10": 5
+   },
+   "agents": {},
+   "merged": {
+    "2026-10": 1
+   },
+   "recent": []
+  },
+  "dc-sim": {
+   "commits": {
+    "2026-04": 2,
+    "2026-03": 1,
+    "2026-01": 3
+   },
+   "agents": {
+    "2026-04": {
+     "copilot": 2
+    },
+    "2026-03": {
+     "copilot": 1
+    }
+   },
+   "merged": {},
+   "recent": []
+  },
+  "spider-size-simulator": {
+   "commits": {
+    "2026-04": 2,
+    "2026-03": 1,
+    "2026-01": 4
+   },
+   "agents": {
+    "2026-04": {
+     "copilot": 2
+    },
+    "2026-03": {
+     "copilot": 1
+    }
+   },
+   "merged": {},
+   "recent": []
+  },
+  "geeraff": {
+   "commits": {
+    "2026-04": 2,
+    "2026-03": 1,
+    "2026-02": 5
+   },
+   "agents": {
+    "2026-04": {
+     "copilot": 2
+    },
+    "2026-03": {
+     "copilot": 1
+    }
+   },
+   "merged": {},
+   "recent": []
+  },
+  "ant-size-simulator": {
+   "commits": {
+    "2026-04": 2,
+    "2026-03": 2,
+    "2026-02": 1
+   },
+   "agents": {
+    "2026-04": {
+     "copilot": 2
+    },
+    "2026-03": {
+     "copilot": 1
+    }
+   },
+   "merged": {},
+   "recent": []
+  },
+  "eagle-size-simulator": {
+   "commits": {
+    "2026-04": 2,
+    "2026-03": 2,
+    "2026-02": 1
+   },
+   "agents": {
+    "2026-04": {
+     "copilot": 2
+    },
+    "2026-03": {
+     "copilot": 1
+    }
+   },
+   "merged": {},
+   "recent": []
+  },
+  "elephant-size-simulator": {
+   "commits": {
+    "2026-04": 2,
+    "2026-03": 2,
+    "2026-02": 1
+   },
+   "agents": {
+    "2026-04": {
+     "copilot": 2
+    },
+    "2026-03": {
+     "copilot": 1
+    }
+   },
+   "merged": {},
+   "recent": []
+  },
+  "bucket-flow-calculus": {
+   "commits": {
+    "2026-04": 2,
+    "2026-03": 1,
+    "2025-12": 4
+   },
+   "agents": {
+    "2026-04": {
+     "copilot": 2
+    },
+    "2026-03": {
+     "copilot": 1
+    }
+   },
+   "merged": {},
+   "recent": []
+  },
+  "me-net": {
+   "commits": {
+    "2026-04": 2,
+    "2026-03": 1,
+    "2025-12": 29
+   },
+   "agents": {
+    "2026-04": {
+     "copilot": 2
+    },
+    "2026-03": {
+     "copilot": 1
+    },
+    "2025-12": {
+     "copilot": 2
+    }
+   },
+   "merged": {
+    "2025-12": 13
+   },
+   "recent": [
+    {
+     "title": "feat: Add create-on-link functionality to LinkForm",
+     "merged": "2025-12-24"
+    },
+    {
+     "title": "feat: Add dark mode theme support",
+     "merged": "2025-12-24"
+    },
+    {
+     "title": "feat: Add tutorial mode with pre-populated example M-E Net",
+     "merged": "2025-12-24"
+    },
+    {
+     "title": "Phase 9: Polish & Accessibility",
+     "merged": "2025-12-23"
+    },
+    {
+     "title": "Phase 8: Export & Import",
+     "merged": "2025-12-23"
+    }
+   ]
+  },
+  "bolsard": {
+   "commits": {
+    "2026-04": 2,
+    "2026-02": 9
+   },
+   "agents": {
+    "2026-04": {
+     "copilot": 2
+    },
+    "2026-02": {
+     "claude": 5
+    }
+   },
+   "merged": {},
+   "recent": []
+  }
+ }
+}

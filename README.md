@@ -1,10 +1,10 @@
 # sandford.systems
 
-> *"A modern and sophisticated React site, built entirely from vibes."*
+> *"A small hub of simulations and games, built entirely from vibes."*
 
 ## 🌀 The Vibe-Coded Manifesto
 
-This website is a **living experiment in emergent development** — a site that documents its own creation through intuition, AI collaboration, and the pure joy of building without rigid blueprints. It's not just a portfolio; it's a showcase of what happens when you let aesthetic instinct drive technical decisions.
+This website is a **living experiment in emergent development** — a site that documents its own creation through intuition, AI collaboration, and the pure joy of building without rigid blueprints. It started as a portfolio and became a showcase of what happens when you let aesthetic instinct drive technical decisions.
 
 ### What is "Vibe Coding"?
 
@@ -15,196 +15,66 @@ Vibe coding is the practice of building software through feeling rather than fea
 
 This project demonstrates how **AI-assisted development** can transform abstract creative vision into functional, modern web applications — one prompt at a time.
 
-## 🏗️ Architectural Evolution
+## 🗺️ The Story So Far
 
-This repository chronicles a fascinating transformation from static HTML to a sophisticated React application:
+What began as three static pages in July 2025 is now the front door to more than a dozen simulations, games and tools, each in its own repository and at its own address on sandford.systems. The full story is told in chapters on the site's [Log](https://www.sandford.systems/log/); the chapters themselves live in [`site/src/content/chapters/`](site/src/content/chapters/) and are meant to be edited by hand.
 
-### Phase 1: Origins (HTML/CSS/JS)
-- `index.html`, `about.html`, `documents.html` - Static pages with vanilla JavaScript
-- `css/styles.css` - Traditional stylesheet approach
-- `js/script.js` - Interactive features and EmailJS integration
-- `tests/` - Custom testing framework for validation
+1. **First light** (Apr to Aug 2025). Static HTML, a cool-night palette, a password page with its backdoors left in on purpose. Then 117 commits in August as the site became a React SPA with a small army of security scanners, mostly written by Copilot's coding agent.
+2. **A cabinet of curiosities** (Sep to Nov 2025). A WebGL terminal, decrypting text, essays, a DOS hangman, a Python game running in the browser.
+3. **Small machines** (Dec 2025 to Feb 2026). The first standalone sites: M-E Net, Bucket Flow Calculus, the spider that became a template for an ant, an eagle and an elephant, and the first attempt at a game about data centres.
+4. **The harness** (Feb 2026). Bolsard Codex, built in a day by an orchestrating agent and four sub-agents with strict TDD and schema-first contracts.
+5. **The plan, and the quiet** (Mar to Aug 2026). Eighty-six issues filed in one sweep, an agentic SDLC playbook, and then six quiet months.
+6. **Silicon Acres** (Sep 2026). The second data-centre game, and the pattern every later game reused: a pure, deterministic, seeded simulation kept apart from what draws it.
+7. **One spec, three builds** (Oct 2026). Silicon Acres rewritten as one brief and built three times in an hour; then rebuilt warm and small as Little Silicon.
+8. **Ask once, move on** (Nov to Dec 2026). Deploy Friday: describe one thing, an agent ships it, then the next.
+9. **Gathering in** (Dec 2026). Every repository inventoried and sorted into families; this hub rebuilt on Astro around one manifest; the Log taught to read its own history.
 
-### Phase 2: React Renaissance (`/react-website/`)
-- **React 19.1.0** with TypeScript for type safety
-- **Styled-components** for component-scoped styling with CSS-in-JS
-- **Framer Motion** for fluid animations and page transitions
-- **React Router** for seamless client-side navigation
-- **Modern development workflow** with hot reloading and build optimization
+## 🏗️ How It Fits Together
 
-## ✨ Current Features
-
-### 🎨 Interactive Experiences
-- **Arrow Visualization** - Canvas-based interactive element that responds to mouse movement
-- **Hero Section** with animated background patterns and scroll prompts
-- **Smooth Page Transitions** powered by Framer Motion
-- **Responsive Design** that adapts from mobile to desktop
-
-### 📧 Functional Contact System
-- **EmailJS Integration** with service_bhhay7a for real email sending
-- **Form Validation** with visual feedback and error handling
-- **Success/Error States** with animated confirmations
-
-### 🎭 Aesthetic Philosophy
-- **Nord-inspired Color Palette** (`#88c0d0`, `#5e81ac`, `#1d1d1d`)
-- **Typography Mixing** - Inter for body text, Fira Code for code blocks
-- **Dark Theme** with subtle gradients and transparency effects
-- **Micro-animations** that enhance without overwhelming
-
-## 🛠️ Technical Stack
-
-### Legacy Layer (Still Active)
 ```
-HTML5 + CSS3 + Vanilla JavaScript
-├── EmailJS for contact forms
-├── Custom testing framework
-└── Static deployment via GitHub Pages
+site/
+  src/data/sites.json      → the manifest: every site the hub may mention, by family
+  src/data/log.json        → monthly activity per listed repo, generated from git history
+  src/content/chapters/    → the story, one markdown file per chapter
+  src/pages/               → Home, Work, Log, Writing, About, /sites.json
+  public/shared/sandford-bar.js → shared header that listed sites can load
+  public/*.html, css/, js/ → the original 2025 static pages, at their old addresses
+  scripts/build-log.mjs    → regenerates log.json from the GitHub API
+  scripts/check-dist.mjs   → post-build link guard
 ```
 
-### Modern Layer (Primary Development)
-```
-React 19.1.0 + TypeScript
-├── Styled-components for CSS-in-JS
-├── Framer Motion for animations
-├── React Router for navigation
-├── EmailJS @emailjs/browser integration
-└── CI/CD via GitHub Actions
+**`sites.json` is the single source of truth.** The Work page, the home page, the `/sites.json` endpoint read by the shared header, and the Log generator all read it. A site that is not in it does not exist as far as the hub is concerned: it is not listed, not linked, and its repository is never read for the Log.
+
+**Some sites are deliberately unlisted.** Never add a site to the manifest, the chapters, or any page unless it is meant to be found from here. The post-build link guard fails the build if the hub links to any sandford.systems address or `idealase` repository that is not in the manifest. It is an allowlist, so unlisted sites never need to be named in this public repository.
+
+**The shared header.** A listed site can add a slim bar linking home, to its family and to its neighbours:
+
+```html
+<sandford-bar site="deployfriday"></sandford-bar>
+<script type="module" src="https://www.sandford.systems/shared/sandford-bar.js"></script>
 ```
 
-## 🚀 Getting Started
+It renders in a shadow root, follows the viewer's light or dark preference, and falls back to a plain link home if the manifest cannot be fetched. Only add it to listed sites.
 
-### For the Modern React App
+**The Log.** `npm run log` reads commit counts, merged pull requests and agent co-author lines for every repository in the manifest and writes `log.json`. Agents are recorded only as Copilot, Claude or Codex, never by model. Pull request titles are kept only for public repositories or where a site sets `showTitles`. The weekly deploy refreshes it when the `LOG_TOKEN` secret holds a fine-grained, read-only token; without it the committed file is used.
+
+## 🚀 Running It
+
 ```bash
-# Navigate to the React project
-cd react-website
-
-# Install dependencies
-npm install
-
-# Start development server
-npm start
-
-# Build for production
-npm run build
+npm run install:all   # root lint tooling + site dependencies
+npm run dev           # http://localhost:4321
+npm test              # unit tests for the manifest, log helpers, link guard and header
+npm run check         # astro check (types)
+npm run build         # build to site/dist, then run the link guard
+npm run lint          # security-focused ESLint on scripts, tests and the shared header
+npm run log           # refresh site/src/data/log.json (needs GITHUB_TOKEN or LOG_TOKEN)
 ```
 
-### For the Original HTML Version
-```bash
-# Install dependencies for testing
-npm install
+Node 22.12 or later.
 
-# Start local server
-npm start
+## 🌊 Deployment
 
-# Run tests
-npm test
-```
-
-## 📁 Project Structure
-
-```
-sandford.systems/
-├── 📄 Legacy HTML files (index.html, about.html, etc.)
-├── 📁 css/ - Original stylesheets
-├── 📁 js/ - Vanilla JavaScript functionality
-├── 📁 tests/ - Custom testing suite
-├── 📁 static/ - Build artifacts from React app
-└── 📁 react-website/ - Modern React application
-    ├── 📁 src/
-    │   ├── 📁 components/ - React components
-    │   │   ├── HomePage.tsx - Hero section + interactive elements
-    │   │   ├── Navigation.tsx - Responsive nav with active states
-    │   │   ├── ArrowVisualization.tsx - Canvas-based interaction
-    │   │   ├── DevelopmentPage.tsx - Timeline of project evolution
-    │   │   ├── DocumentsPage.tsx - Resource grid layout
-    │   │   ├── AboutPage.tsx - Skills and background info
-    │   │   ├── LoginPage.tsx - Authentication interface
-    │   │   └── PerthBeerCuratorPage.tsx - Beer rating form
-    │   ├── App.tsx - Routing and layout
-    │   ├── GlobalStyles.tsx - Styled-components theme
-    │   └── index.tsx - React entry point
-    └── 📁 build/ - Production build output
-```
-
-## 🎯 Vibe-Driven Development Examples
-
-This project showcases how natural language prompts translate into functional features:
-
-### Prompt: *"Make the homepage feel like floating in space"*
-**Result**: Hero section with subtle grid patterns, radial gradients, and smooth scroll animations
-
-### Prompt: *"Add something interactive that follows the mouse"*
-**Result**: ArrowVisualization component with canvas-based particle tracking
-
-### Prompt: *"The navigation needs to feel more alive"*
-**Result**: Sticky nav with scroll-based transparency, active states, and hover animations
-
-### Prompt: *"Create a timeline that shows the evolution of the site"*
-**Result**: DevelopmentPage with animated timeline markers and code samples
-
-## 🌊 The Aesthetic Philosophy
-
-### Color Psychology
-- **`#88c0d0`** (Frost Blue) - Primary accent, evokes calm technology
-- **`#5e81ac`** (Storm Blue) - Secondary accent, suggests depth
-- **`#1d1d1d`** (Void) - Background that lets content breathe
-- **`#e1e1e1`** (Whisper) - Text that's easy on the eyes
-
-### Motion Design
-- **Entrance animations** - Content fades in from below with staggered timing
-- **Hover states** - Subtle scale transforms and color transitions
-- **Page transitions** - Smooth opacity changes without jarring movements
-- **Interactive feedback** - Elements respond to user attention
-
-### Typography Hierarchy
-- **Headings** - Clean, geometric forms that command attention
-- **Body text** - Inter font family for maximum readability
-- **Code** - Fira Code for technical content with ligature support
-
-## 🚀 Deployment & CI/CD
-
-### Streamlined CI/CD Pipeline
-✅ **Optimized**: Focused on PR automation with minimal resource usage
-- **PR Workflow**: Comprehensive security checks, tests, and build validation before merge
-- **Main Branch**: Streamlined deployment on merge to main
-- **Post-Deployment**: Automated DAST security testing of live site
-- **Scheduled**: Weekly security scans for ongoing monitoring
-
-### Hosting Strategy
-- **Primary**: GitHub Pages at `idealase.github.io`
-- **Source**: React build artifacts in `/build` directory
-- **Domain**: `sandford.systems` (configured via DNS)
-- **Deployment**: Automated on merge to main branch
-
-## 🧪 Testing Philosophy
-
-### Legacy Testing
-```bash
-npm test  # Runs HTML validation, CSS linting, JS linting
-```
-
-### React Testing Strategy
-- **Component Testing** - Isolated unit tests for UI components
-- **Integration Testing** - User flow validation
-- **Visual Regression** - Ensuring aesthetic consistency
-
-## 🎨 Contributing to the Vibe
-
-This project thrives on intuitive, feeling-driven development. When contributing:
-
-1. **Lead with sensation** - How should this feature *feel*?
-2. **Iterate through prompts** - Use natural language to describe desired outcomes
-3. **Embrace emergence** - Let the AI suggest unexpected directions
-4. **Document the journey** - Capture the creative process, not just the result
-
-### Example Contribution Flow
-```
-User: "The contact form feels too corporate"
-AI: *Adjusts styling for warmer colors, softer borders*
-User: "Better, but it needs more personality"
-AI: *Adds subtle animations, custom focus states*
-Result: Form that feels more human and approachable
-```
+`.github/workflows/main.yml` builds and checks every pull request, and deploys `site/dist` to GitHub Pages on every push to `main`, every Monday morning in Perth, and on demand. The custom domain is set in the repository's Pages settings. Every other site on sandford.systems deploys from its own repository to `sandford.systems/<repo>/`, or runs on the home server behind its own subdomain.
 
 ## 📈 Future Vibes
 

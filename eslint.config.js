@@ -5,9 +5,12 @@ import tseslint from '@typescript-eslint/eslint-plugin';
 import tsparser from '@typescript-eslint/parser';
 
 export default [
+  {
+    ignores: ['**/node_modules/**', '**/dist/**', '**/.astro/**', 'site/public/js/**', 'site/public/dev-work/**', '**/*.min.js']
+  },
   js.configs.recommended,
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
+    files: ['**/*.{js,mjs,jsx,ts,tsx}'],
     plugins: {
       security,
       'no-secrets': noSecrets,
@@ -53,7 +56,9 @@ export default [
         HTMLTextAreaElement: 'readonly',
         MouseEvent: 'readonly',
         TouchEvent: 'readonly',
-        FormData: 'readonly'
+        FormData: 'readonly',
+        URL: 'readonly',
+        customElements: 'readonly'
       }
     },
     rules: {
