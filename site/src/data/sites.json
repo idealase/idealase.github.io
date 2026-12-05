@@ -1,0 +1,236 @@
+{
+  "hub": {
+    "slug": "hub",
+    "title": "sandford.systems",
+    "repo": "idealase/idealase.github.io",
+    "public": true,
+    "started": "2025-07"
+  },
+  "families": [
+    {
+      "id": "systems",
+      "title": "Systems games",
+      "blurb": "Calm, animated games about how work actually flows."
+    },
+    {
+      "id": "campus",
+      "title": "Compute campus",
+      "blurb": "Data-centre games about turning money into power, cooling and delivered compute. Same subject, six attempts."
+    },
+    {
+      "id": "scale",
+      "title": "Size simulators",
+      "blurb": "Grow an animal until physics breaks it. Scaling laws, stress and failure modes."
+    },
+    {
+      "id": "tools",
+      "title": "Learning tools",
+      "blurb": "Small didactic simulations and thinking tools."
+    },
+    {
+      "id": "narrative",
+      "title": "Narrative",
+      "blurb": "Stories told through interfaces."
+    },
+    {
+      "id": "elsewhere",
+      "title": "Elsewhere",
+      "blurb": "Other projects hosted on sandford.systems."
+    }
+  ],
+  "sites": [
+    {
+      "slug": "deployfriday",
+      "title": "Deploy Friday",
+      "family": "systems",
+      "status": "active",
+      "url": "https://www.sandford.systems/deployfriday/",
+      "repo": "idealase/deployfriday",
+      "public": false,
+      "started": "2026-11",
+      "blurb": "A small studio, a lane, and a town that just wants its parcels. A systems puzzle about software delivery.",
+      "showTitles": true
+    },
+    {
+      "slug": "silicon-acres",
+      "title": "Silicon Acres",
+      "family": "campus",
+      "status": "maintained",
+      "url": "https://www.sandford.systems/silicon-acres/",
+      "repo": "idealase/silicon-acres",
+      "public": false,
+      "started": "2026-09",
+      "blurb": "Build and operate the physical infrastructure behind growing compute demand on a spatial grid."
+    },
+    {
+      "slug": "littlesilicon",
+      "title": "Little Silicon",
+      "family": "campus",
+      "status": "maintained",
+      "url": "https://www.sandford.systems/littlesilicon/",
+      "repo": "idealase/littlesilicon",
+      "public": false,
+      "started": "2026-10",
+      "blurb": "A warm, animated isometric game about bringing a small data-centre campus to life."
+    },
+    {
+      "slug": "wadandiwaugal",
+      "title": "WA Compute Developer (wadandiwaugal)",
+      "family": "campus",
+      "status": "maintained",
+      "url": "https://www.sandford.systems/wadandiwaugal/",
+      "repo": "idealase/wadandiwaugal",
+      "public": false,
+      "started": "2026-10",
+      "blurb": "Bake-off build: manage power, water, crews and cooling to deliver sustained compute contracts.",
+      "note": "bake-off"
+    },
+    {
+      "slug": "wasiliconacres",
+      "title": "WA Compute Developer (wasiliconacres)",
+      "family": "campus",
+      "status": "resting",
+      "url": "https://www.sandford.systems/wasiliconacres/",
+      "repo": "idealase/wasiliconacres",
+      "public": false,
+      "started": "2026-10",
+      "blurb": "Bake-off build: turn funded promises into reliable compute on a WA campus.",
+      "note": "bake-off"
+    },
+    {
+      "slug": "bigredbrain",
+      "title": "WA Compute Developer (bigredbrain)",
+      "family": "campus",
+      "status": "resting",
+      "url": "https://www.sandford.systems/bigredbrain/",
+      "repo": "idealase/bigredbrain",
+      "public": false,
+      "started": "2026-10",
+      "blurb": "Bake-off build: turn funded compute commitments into physical service in south-west WA.",
+      "note": "bake-off"
+    },
+    {
+      "slug": "dc-sim",
+      "title": "AI Data Center: Policy vs Physics",
+      "family": "campus",
+      "status": "archived",
+      "url": "https://www.sandford.systems/dc-sim/",
+      "repo": "idealase/dc-sim",
+      "public": true,
+      "started": "2026-01",
+      "blurb": "The first attempt: grid constraints, cooling, carbon and public acceptance while scaling AI compute."
+    },
+    {
+      "slug": "spider-size-simulator",
+      "title": "Spider Size Simulator",
+      "family": "scale",
+      "status": "resting",
+      "url": "https://www.sandford.systems/spider-size-simulator/",
+      "repo": "idealase/spider-size-simulator",
+      "public": true,
+      "started": "2026-01",
+      "blurb": "How spider physiology degrades from house spider to elephant-sized monstrosity."
+    },
+    {
+      "slug": "geeraff",
+      "title": "Geeraff",
+      "family": "scale",
+      "status": "resting",
+      "url": "https://geeraff.sandford.systems",
+      "repo": "idealase/geeraff",
+      "public": true,
+      "started": "2026-02",
+      "blurb": "Grow a giraffe's neck until something breaks."
+    },
+    {
+      "slug": "ant-size-simulator",
+      "title": "Ant Size Simulator",
+      "family": "scale",
+      "status": "resting",
+      "url": "https://ant-sim.sandford.systems",
+      "repo": "idealase/ant-size-simulator",
+      "public": true,
+      "started": "2026-02",
+      "blurb": "What happens when you grow an ant? Scaling laws, stress and failure."
+    },
+    {
+      "slug": "eagle-size-simulator",
+      "title": "Eagle Size Simulator",
+      "family": "scale",
+      "status": "resting",
+      "url": "https://eagle-sim.sandford.systems",
+      "repo": "idealase/eagle-size-simulator",
+      "public": true,
+      "started": "2026-02",
+      "blurb": "Scale up an eagle and watch its flight envelope collapse."
+    },
+    {
+      "slug": "elephant-size-simulator",
+      "title": "Elephant Size Simulator",
+      "family": "scale",
+      "status": "resting",
+      "url": "https://elephant-sim.sandford.systems",
+      "repo": "idealase/elephant-size-simulator",
+      "public": true,
+      "started": "2026-02",
+      "blurb": "Explore the cardiovascular and skeletal limits of elephant size."
+    },
+    {
+      "slug": "bucket-flow-calculus",
+      "title": "Bucket Flow Calculus",
+      "family": "tools",
+      "status": "resting",
+      "url": "https://www.sandford.systems/bucket-flow-calculus/",
+      "repo": "idealase/bucket-flow-calculus",
+      "public": true,
+      "started": "2025-12",
+      "blurb": "Learn rates of change and accumulation with a water bucket."
+    },
+    {
+      "slug": "me-net",
+      "title": "M-E Net",
+      "family": "tools",
+      "status": "resting",
+      "url": "https://www.sandford.systems/me-net/",
+      "repo": "idealase/me-net",
+      "public": true,
+      "started": "2025-12",
+      "blurb": "Map behaviours to outcomes and values, and find the high-leverage actions."
+    },
+    {
+      "slug": "bolsard",
+      "title": "Bolsard Codex",
+      "family": "narrative",
+      "status": "resting",
+      "url": "https://bolsard.sandford.systems",
+      "repo": "idealase/bolsard",
+      "public": false,
+      "started": "2026-02",
+      "blurb": "A post-catastrophe world revealed through its artifacts. Built with an early orchestrator and sub-agent harness."
+    },
+    {
+      "slug": "greyzone",
+      "title": "Greyzone",
+      "family": "elsewhere",
+      "status": "maintained",
+      "url": "https://greyzone.sandford.systems",
+      "blurb": "Multiplayer geopolitical simulation of grey-zone conflict escalation."
+    },
+    {
+      "slug": "rot-garden",
+      "title": "Rot Garden",
+      "family": "elsewhere",
+      "status": "maintained",
+      "url": "https://rot-garden.sandford.systems",
+      "blurb": "A living arcology: generative garden simulation with live updates."
+    },
+    {
+      "slug": "pulsequiz",
+      "title": "PulseQuiz",
+      "family": "elsewhere",
+      "status": "maintained",
+      "url": "https://www.sandford.systems/PulseQuiz/",
+      "blurb": "Real-time quiz nights for teams."
+    }
+  ]
+}

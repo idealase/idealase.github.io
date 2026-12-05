@@ -1,19 +1,22 @@
 {
   "name": "idealase-website",
   "version": "1.0.0",
-  "description": "idealase.github.io - React-based website",
+  "description": "sandford.systems hub, built with Astro in site/",
   "type": "module",
   "scripts": {
-    "start": "cd react-website && npm start",
-    "build": "cd react-website && npm run build",
-    "build:clean": "cd react-website && npm run build:clean",
-    "test": "cd react-website && npm test",
-    "deploy": "cd react-website && npm run deploy",
-    "install:all": "npm install && cd react-website && npm install",
-    "security:audit": "npm audit --audit-level=moderate && cd react-website && npm audit --audit-level=moderate"
+    "start": "npm --prefix site run dev",
+    "dev": "npm --prefix site run dev",
+    "build": "npm --prefix site run build",
+    "test": "npm --prefix site test",
+    "check": "npm --prefix site run check",
+    "log": "npm --prefix site run log",
+    "install:all": "npm install && npm --prefix site install",
+    "lint": "eslint site/scripts site/tests site/public/shared",
+    "lint:js": "eslint site/scripts site/tests site/public/shared",
+    "security:audit": "npm audit --audit-level=moderate && npm --prefix site audit --audit-level=moderate"
   },
   "keywords": [
-    "react",
+    "astro",
     "website",
     "github-pages"
   ],

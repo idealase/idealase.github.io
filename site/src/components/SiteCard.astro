@@ -1,0 +1,31 @@
+---
+import { lastActive, monthLabel, statusLabel, type Site } from '../lib/sites';
+
+interface Props { site: Site }
+const { site } = Astro.props;
+const last = lastActive(site.slug);
+const host = new URL(site.url).host + (new URL(site.url).pathname === '/' ? '' : new URL(site.url).pathname);
+---
+<article class="card">
+  <div class="top">
+    <h3><a href={site.url}>{site.title}</a></h3>
+    <span class={`pill ${site.status}`}>{statusLabel[site.status]}</span>
+  </div>
+  <p>{site.blurb}</p>
+  <p class="meta">
+    <span>{host.replace(/\/$/, '')}</span>
+    {last && <span>last change {monthLabel(last)}</span>}
+    {site.note === 'bake-off' && <span>bake-off build</span>}
+    {site.public && site.repo && <a href={`https://github.com/${site.repo}`}>source</a>}
+  </p>
+</article>
+
+<style>
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+  h3 a { color: var(--fg); text-decoration: none; }
+  h3 a:hover { color: var(--frost); }
+  h3 a::after { content: ' ↗'; color: var(--muted); font-size: 0.8em; }
+  p { color: var(--muted); font-size: 0.95rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-family: var(--mono); font-size: 0.72rem; margin-top: auto; overflow-wrap: anywhere; }
+</style>

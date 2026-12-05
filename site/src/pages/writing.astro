@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+
+const essays = [
+  { href: '/hypermodernity_essay.html', title: 'Hypermodernity and Technology', blurb: 'An essay in six chapters that knows it is hypermodern.' },
+  { href: '/the-fatal-economy.html', title: 'The Fatal Economy', blurb: 'A re-examination of the Pax Britannica and the origins of the Great War.' },
+  { href: '/food-eternity.html', title: 'Food Eternity', blurb: 'If you could eat only one food for the rest of your life, what would it be? A very serious answer.', pdf: '/food-eternity.pdf' },
+];
+const curiosities = [
+  { href: '/dev-work/hangman-dos.html', title: 'Hangman, DOS edition', blurb: 'Hangman in an MS-DOS emulator, from the early days.' },
+  { href: '/dev-work/horse-race-plotter.html', title: 'Horse Race Plotter', blurb: 'A Python game that runs in the browser through Pyodide.' },
+  { href: '/documents.html', title: 'The original documents page', blurb: 'The static HTML site as it was in 2025.' },
+];
+---
+<Base title="Writing" description="Essays and curiosities from sandford.systems.">
+  <section class="wrap head">
+    <span class="eyebrow">Writing</span>
+    <h1>Essays and curiosities</h1>
+    <p class="lede">Longer pieces, and a few small things from the early days that were too charming to throw away.</p>
+  </section>
+  <section class="wrap list" aria-labelledby="essays-h">
+    <h2 id="essays-h">Essays</h2>
+    <ul>
+      {essays.map((e) => (
+        <li><a href={e.href}>{e.title}</a><p>{e.blurb}{e.pdf && <> <a href={e.pdf}>PDF</a></>}</p></li>
+      ))}
+    </ul>
+  </section>
+  <section class="wrap list" aria-labelledby="cur-h">
+    <h2 id="cur-h">Curiosities</h2>
+    <ul>
+      {curiosities.map((e) => <li><a href={e.href}>{e.title}</a><p>{e.blurb}</p></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .head { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 1rem; }
+  .list { display: flex; flex-direction: column; gap: 1rem; padding-block: 1.5rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  li { border-top: 1px solid var(--line); padding-block: 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; max-width: 46rem; }
+  li > a { font-family: var(--display); font-size: 1.15rem; font-weight: 500; text-decoration: none; }
+  li p { color: var(--muted); }
+</style>

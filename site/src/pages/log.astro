@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { activity, hub, sites, monthLabel } from '../lib/sites';
+import { monthRange, level } from '../../scripts/log-lib.mjs';
+
+const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(chapters.map(async (c) => ({ c, Content: (await render(c)).Content })));
+
+const titles: Record<string, string> = { [hub.slug]: 'this hub', ...Object.fromEntries(sites.map((s) => [s.slug, s.title])) };
+const urls: Record<string, string> = Object.fromEntries(sites.map((s) => [s.slug, s.url]));
+const months = monthRange(activity.since, activity.generated.slice(0, 7));
+const first = (slug: string) => Object.keys(activity.sites[slug].commits).sort()[0] ?? '9999';
+const rows = Object.keys(activity.sites)
+  .filter((slug) => slug in titles && Object.keys(activity.sites[slug].commits).length)
+  .sort((a, b) => first(a).localeCompare(first(b)));
+
+const agentTotals = months.map((m) => {
+  const t = { m, claude: 0, copilot: 0, codex: 0 };
+  for (const slug of rows) {
+    const a = activity.sites[slug].agents[m] ?? {};
+    t.claude += a.claude ?? 0;
+    t.copilot += a.copilot ?? 0;
+    t.codex += a.codex ?? 0;
+  }
+  return t;
+});
+const maxAgent = Math.max(1, ...agentTotals.map((a) => a.claude + a.copilot + a.codex));
+const shipped = rows.flatMap((slug) => activity.sites[slug].recent.map((r) => ({ ...r, slug }))).sort((a, b) => b.merged.localeCompare(a.merged)).slice(0, 8);
+const short = (m: string) => ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'][Number(m.slice(5)) - 1];
+---
+<Base title="Log" description="How sandford.systems came to be: a story in chapters, and a record that redraws itself from git history.">
+  <section class="wrap head">
+    <span class="eyebrow">Log</span>
+    <h1>How this happened</h1>
+    <p class="lede">The story is written by hand. The record underneath it is read from the history of every repository listed here, and redrawn each week.</p>
+  </section>
+
+  <section class="wrap record" aria-labelledby="record-h">
+    <h2 id="record-h">The record</h2>
+    <p class="note">Commits per month on each site's main branch, {monthLabel(months[0])} to {monthLabel(months.at(-1)!)}. Work that lands as one squashed commit per pull request looks quieter than it was. Updated {activity.generated}.</p>
+    <div class="scroll" role="region" aria-label="Commits per month by site" tabindex="0">
+      <table class="heat">
+        <thead>
+          <tr><th scope="col"><span class="sr">Site</span></th>{months.map((m) => <th scope="col" title={monthLabel(m)}>{short(m)}{(m.endsWith('-01') || m === months[0]) && <><br />{m.slice(2, 4)}</>}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((slug) => (
+            <tr>
+              <th scope="row">{urls[slug] ? <a href={urls[slug]}>{titles[slug]}</a> : titles[slug]}</th>
+              {months.map((m) => {
+                const n = activity.sites[slug].commits[m] ?? 0;
+                return <td><span class={`c l${level(n)}`} title={`${titles[slug]}, ${monthLabel(m)}: ${n} commits`}>{n || ''}</span></td>;
+              })}
+            </tr>
+          ))}
+          <tr class="agents">
+            <th scope="row">agents helping</th>
+            {agentTotals.map((a) => {
+              const total = a.claude + a.copilot + a.codex;
+              const h = (n: number) => `${(n / maxAgent) * 100}%`;
+              return (
+                <td title={`${monthLabel(a.m)}: Copilot ${a.copilot}, Claude ${a.claude}, Codex ${a.codex}`}>
+                  <span class="stack" aria-label={`${total} agent-assisted commits`}>
+                    <i class="claude" style={`height:${h(a.claude)}`}></i>
+                    <i class="codex" style={`height:${h(a.codex)}`}></i>
+                    <i class="copilot" style={`height:${h(a.copilot)}`}></i>
+                  </span>
+                </td>
+              );
+            })}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">
+      <span><i class="c l1"></i>1–5</span><span><i class="c l2"></i>6–15</span><span><i class="c l3"></i>16–40</span><span><i class="c l4"></i>41+</span>
+      <span class="sep">Agents, from commit authors and co-author lines:</span>
+      <span><i class="sw copilot"></i>Copilot</span><span><i class="sw claude"></i>Claude</span><span><i class="sw codex"></i>Codex</span>
+    </p>
+    {shipped.length > 0 && (
+      <div class="shipped">
+        <h3>Recently shipped</h3>
+        <ul>
+          {shipped.map((s) => <li><span class="when">{s.merged}</span> <span class="what">{s.title}</span> <span class="where">{titles[s.slug]}</span></li>)}
+        </ul>
+      </div>
+    )}
+  </section>
+
+  <section class="wrap story" aria-labelledby="story-h">
+    <h2 id="story-h" class="sr">The story</h2>
+    <ol class="chapters">
+      {rendered.map(({ c, Content }) => (
+        <li id={c.id}>
+          <div class="when"><span class="num">{String(c.data.order).padStart(2, '0')}</span><span>{c.data.period}</span></div>
+          <article class="prose">
+            <h2>{c.data.title}</h2>
+            <Content />
+          </article>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .head { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 1.5rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .record { display: flex; flex-direction: column; gap: 1rem; padding-block: 1.5rem 3rem; }
+  .note { color: var(--muted); font-size: 0.92rem; max-width: 70ch; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0.75rem; }
+  .heat { border-collapse: separate; border-spacing: 3px; font-size: 0.72rem; min-width: 720px; }
+  .heat th { font-family: var(--mono); font-weight: 400; color: var(--muted); text-align: center; line-height: 1.2; }
+  .heat tbody th { text-align: right; padding-right: 0.6rem; white-space: nowrap; font-size: 0.75rem; }
+  .heat tbody th a { color: var(--fg); text-decoration: none; }
+  .heat tbody th a:hover { color: var(--frost); }
+  .heat td { padding: 0; }
+  .c { display: block; width: 100%; min-width: 1.5rem; height: 1.2rem; border-radius: 3px; background: var(--h0); font-family: var(--mono); font-size: 0.6rem; line-height: 1.2rem; text-align: center; color: transparent; }
+  .l1 { background: var(--h1); } .l2 { background: var(--h2); } .l3 { background: var(--h3); color: var(--bg); } .l4 { background: var(--h4); color: var(--bg); }
+  .agents th { padding-top: 0.6rem; vertical-align: bottom; }
+  .agents td { vertical-align: bottom; padding-top: 0.6rem; }
+  .stack { display: flex; flex-direction: column-reverse; height: 2.5rem; justify-content: flex-start; }
+  .stack i { display: block; width: 100%; }
+  .copilot { background: var(--storm); } .claude { background: var(--warn); } .codex { background: var(--ok); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; color: var(--muted); font-size: 0.8rem; align-items: center; }
+  .legend i { display: inline-block; width: 0.85rem; height: 0.85rem; min-width: 0; border-radius: 3px; vertical-align: -0.12rem; margin-right: 0.35rem; }
+  .legend .sep { margin-left: 0.5rem; }
+  .shipped { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+  .shipped ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.92rem; }
+  .shipped .when { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+  .shipped .where { color: var(--muted); font-size: 0.82rem; }
+  .story { padding-block: 1rem; }
+  .chapters { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .chapters > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding-block: 2.5rem; border-top: 1px solid var(--line); scroll-margin-top: 4.5rem; }
+  .chapters .when { display: flex; flex-direction: column; gap: 0.25rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .chapters .num { font-family: var(--display); font-size: 2rem; color: var(--frost); line-height: 1; }
+  .prose :global(p) { color: var(--fg); }
+  .prose :global(em) { color: var(--frost); font-style: italic; }
+  @media (max-width: 640px) { .chapters > li { grid-template-columns: 1fr; gap: 0.75rem; } .chapters .when { flex-direction: row; align-items: baseline; gap: 0.75rem; } }
+</style>

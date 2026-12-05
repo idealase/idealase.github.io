@@ -1,0 +1,62 @@
+/* sandford.systems hub. Night-first Nord palette carried over from the original site. */
+:root {
+  --bg: #1d1d1d;
+  --surface: #24272e;
+  --surface-2: #2b2f38;
+  --fg: #e1e1e1;
+  --muted: #a3abb8;
+  --line: #3a3f4b;
+  --frost: #88c0d0;
+  --storm: #5e81ac;
+  --ok: #a3be8c;
+  --warn: #ebcb8b;
+  --rest: #b48ead;
+  --h0: #2a2e36; --h1: #2f4a56; --h2: #3e6b7c; --h3: #5e9cb3; --h4: #88c0d0;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f3f5f8; --surface: #ffffff; --surface-2: #eaeef3; --fg: #1f2530; --muted: #576173; --line: #d5dce6;
+    --frost: #2f7387; --storm: #4c6f99; --ok: #4a7a3a; --warn: #93650f; --rest: #7d5a78;
+    --h0: #e3e8ef; --h1: #c4dbe4; --h2: #8fbccb; --h3: #4f90a8; --h4: #2f6f86;
+    color-scheme: light;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.65 var(--body);
+}
+a { color: var(--frost); text-underline-offset: 0.18em; }
+a:hover { color: var(--fg); }
+:focus-visible { outline: 2px solid var(--frost); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.12rem; }
+p { margin: 0; }
+code { font-family: var(--mono); font-size: 0.9em; }
+.wrap {
+  width: 100%; max-width: 1040px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--frost); }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
+.prose { display: flex; flex-direction: column; gap: 1rem; max-width: 66ch; }
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+.pill {
+  display: inline-block; font-family: var(--mono); font-size: 0.7rem; line-height: 1.6;
+  padding: 0 0.5rem; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap;
+}
+.pill.active { color: var(--ok); }
+.pill.maintained { color: var(--frost); }
+.pill.resting { color: var(--rest); }
+.pill.archived { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

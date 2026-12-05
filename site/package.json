@@ -1,0 +1,24 @@
+{
+  "name": "sandford-systems-hub",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && npm run check:links",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "log": "node scripts/build-log.mjs",
+    "check:links": "grep -rHoiE \"$(node scripts/check-dist.mjs --pattern)\" dist | node scripts/check-dist.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.12"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "5.9"
+  }
+}

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteCard from '../components/SiteCard.astro';
+import { families, sitesIn } from '../lib/sites';
+---
+<Base title="Work" description="Every listed site on sandford.systems, grouped by family.">
+  <section class="wrap head">
+    <span class="eyebrow">Work</span>
+    <h1>Everything, by family</h1>
+    <p class="lede">Active sites are being worked on now. Maintained ones are finished but cared for. Resting ones are up and playable but quiet, and may come back. Archived ones are kept for the record.</p>
+  </section>
+  {families.map((f) => (
+    <section class="wrap family" id={f.id} aria-labelledby={`${f.id}-h`}>
+      <div class="fhead">
+        <h2 id={`${f.id}-h`}>{f.title}</h2>
+        <p>{f.blurb}</p>
+      </div>
+      <div class="grid">
+        {sitesIn(f.id).map((site) => <SiteCard site={site} />)}
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .head { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 1rem; }
+  .family { display: flex; flex-direction: column; gap: 1.1rem; padding-block: 2rem; scroll-margin-top: 4.5rem; }
+  .fhead { display: flex; flex-direction: column; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .fhead p { color: var(--muted); max-width: 62ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
+</style>
