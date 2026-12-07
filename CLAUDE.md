@@ -31,10 +31,10 @@ site/scripts/                → build-log, check-dist (link guard) and their pu
 
 ## Key Conventions
 - **Palette**: Nord-inspired, night-first — `#88c0d0` frost, `#5e81ac` storm, `#1d1d1d` bg, `#e1e1e1` text; light theme via `prefers-color-scheme`
-- **Type**: Space Grotesk (display), IBM Plex Sans (body), IBM Plex Mono (data)
+- **Type**: Georgia (display), system sans (body), system monospace (data)
 - **Styling**: global tokens in `site/src/styles/global.css`, scoped `<style>` in `.astro` files
-- **No client JS by default**: pages are static; only tiny inline scripts (old hash-route redirect)
-- **Chapters**: keep the plain, slightly wondrous tone; facts must be checkable from git history
+- **No client JS by default**: pages are static; the old hash-route redirect and the homepage arrow dial are small exceptions
+- **Chapters**: use plain, specific prose; facts must be checkable from git history
 
 ## Common Pitfalls
 - Run npm scripts from the repo root (they delegate with `npm --prefix site`) or from `site/`

@@ -5,7 +5,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = 'Games, simulations and experiments, mostly built with coding agents.' } = Astro.props;
+const { title, description = 'Brodie Sandford’s games, simulations and writing from Perth, Western Australia.' } = Astro.props;
 const fullTitle = title ? `${title} · sandford.systems` : 'sandford.systems';
 const path = Astro.url.pathname;
 const nav = [
@@ -31,15 +31,12 @@ const canonical = new URL(path, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#1d1d1d" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap bar">
-        <a class="brand" href="/" aria-label="sandford.systems home"><span class="dot" aria-hidden="true"></span>sandford.systems</a>
+        <a class="brand" href="/" aria-label="sandford.systems home">Sandford Systems</a>
         <nav aria-label="Main">
           <ul>
             {nav.map((item) => (
@@ -54,7 +51,7 @@ const canonical = new URL(path, Astro.site);
     </main>
     <footer class="site-foot">
       <div class="wrap foot">
-        <span>Made in Perth, Western Australia, mostly by asking.</span>
+        <span>Brodie Sandford · Perth, Western Australia</span>
         <a href="https://github.com/idealase/idealase.github.io">Source</a>
       </div>
     </footer>
@@ -64,15 +61,14 @@ const canonical = new URL(path, Astro.site);
 <style>
   .skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: 0.5rem 1rem; z-index: 10; }
   .skip:focus { left: 1rem; }
-  .site-head { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); padding-top: env(safe-area-inset-top, 0px); }
+  .site-head { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: env(safe-area-inset-top, 0px); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; flex-wrap: wrap; }
-  .brand { font-family: var(--display); font-weight: 700; font-size: 1.05rem; color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; gap: 0.55rem; }
-  .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--frost); box-shadow: 0 0 12px var(--frost); }
+  .brand { font-family: var(--display); font-size: 1.2rem; color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; gap: 0.55rem; }
   nav ul { list-style: none; display: flex; gap: 0.25rem 1.25rem; margin: 0; padding: 0; flex-wrap: wrap; }
   nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; padding-block: 0.25rem; border-bottom: 2px solid transparent; }
   nav a:hover { color: var(--fg); }
   nav a[aria-current='page'] { color: var(--fg); border-bottom-color: var(--frost); }
-  main { padding-block: 3rem 5rem; }
+  main { padding-block: clamp(2rem, 6vw, 5rem) 5rem; }
   .site-foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
   .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
 </style>

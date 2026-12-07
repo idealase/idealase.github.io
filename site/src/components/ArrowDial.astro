@@ -1,0 +1,65 @@
+<figure class="dial">
+  <svg viewBox="0 0 320 320" role="img" aria-label="Compass dial with a pointer and marks every ten degrees">
+    <circle class="rim" cx="160" cy="160" r="147" />
+    <circle class="rule" cx="160" cy="160" r="114" />
+    {Array.from({ length: 36 }, (_, i) => (
+      <line class:list={['tick', { major: i % 3 === 0 }]} x1="160" x2="160"
+        y1="22" y2={i % 3 === 0 ? 35 : 28} transform={`rotate(${i * 10} 160 160)`} />
+    ))}
+    <text x="160" y="58">N</text><text x="269" y="164">E</text>
+    <text x="160" y="270">S</text><text x="51" y="164">W</text>
+    <g data-needle transform="rotate(0 160 160)">
+      <path class="needle" d="M160 65 L171 104 L160 98 L149 104 Z" />
+      <line class="spindle" x1="160" x2="160" y1="98" y2="176" />
+    </g>
+    <circle class="pivot" cx="160" cy="160" r="5" />
+  </svg>
+  <figcaption><span>Arrow dial · July 2025</span><span data-bearing aria-hidden="true">000°</span></figcaption>
+</figure>
+
+<script>
+  import { compassBearing } from '../lib/bearing.mjs';
+
+  const dial = document.querySelector<SVGSVGElement>('.dial svg');
+  const needle = dial?.querySelector<SVGGElement>('[data-needle]');
+  const bearing = document.querySelector<HTMLElement>('[data-bearing]');
+  if (dial && needle && bearing) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let inView = false;
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(dial);
+    document.addEventListener('pointermove', (event) => {
+      if (!inView || reducedMotion.matches || event.pointerType === 'touch') return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!inView || reducedMotion.matches) return;
+        const bounds = dial.getBoundingClientRect();
+        const x = pointerX - (bounds.left + bounds.width / 2);
+        const y = pointerY - (bounds.top + bounds.height / 2);
+        const degrees = compassBearing(x, y);
+        if (degrees === null) return;
+        needle.setAttribute('transform', `rotate(${degrees} 160 160)`);
+        bearing.textContent = `${String(degrees).padStart(3, '0')}°`;
+      });
+    }, { passive: true });
+  }
+</script>
+
+<style>
+  .dial { margin: 0; width: min(100%, 19rem); justify-self: center; }
+  svg { display: block; width: 100%; }
+  .rim { fill: var(--surface); stroke: var(--frost); stroke-width: 1; }
+  .rule, .tick { fill: none; stroke: var(--muted); stroke-width: 1; }
+  .rule { opacity: .45; }
+  .major { stroke: var(--frost); stroke-width: 1.6; }
+  text { fill: var(--muted); font: 12px var(--mono); text-anchor: middle; }
+  .needle, .pivot { fill: var(--frost); }
+  .spindle { stroke: var(--frost); stroke-width: 1.8; }
+  figcaption { display: flex; justify-content: space-between; gap: .5rem; margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+  [data-bearing] { font-variant-numeric: tabular-nums; }
+</style>

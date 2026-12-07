@@ -4,8 +4,8 @@ period: September 2026
 order: 6
 sites: [silicon-acres]
 ---
-In September the second attempt at a game about the work began. [Silicon Acres](https://www.sandford.systems/silicon-acres/) is a data-centre estate on a sixteen-by-sixteen grid: power, cooling, heat, construction lead times, land, capital and failure. Clustering is efficient and concentrates risk; spreading out is resilient and expensive. Placement is the strategy.
+[Silicon Acres](https://www.sandford.systems/silicon-acres/) puts power, cooling, construction and capital on a 16-by-16 grid. Putting everything together can be cheaper until a single failure takes several buildings out at once.
 
-It moved fast. More than 150 commits in its first month and issue numbers past three hundred within six weeks. Under the game, a pattern settled in that every later game would reuse: a simulation that is pure, deterministic and seeded, kept apart from the code that draws it.
+The repo had more than 150 commits in its first month. I kept the seeded simulation separate from the renderer so tests could replay the same decisions without opening a browser. I reused that split in later games.
 
-It also showed the edge of the method. Towards the end, the agents were mostly building rules for the agents, proving the proof that the checks had checked. The game was fine. The lesson was to keep the harness smaller than the work.
+I also spent too much time making the agent harness check itself. I kept the useful tests and took a smaller approach to development on subsequent projects.

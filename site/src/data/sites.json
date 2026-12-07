@@ -10,27 +10,27 @@
     {
       "id": "systems",
       "title": "Systems games",
-      "blurb": "Calm, animated games about how work actually flows."
+      "blurb": "Simulations of software delivery and the teams that do it."
     },
     {
       "id": "campus",
       "title": "Compute campus",
-      "blurb": "Data-centre games about turning money into power, cooling and delivered compute. Same subject, six attempts."
+      "blurb": "Six data-centre simulations about power, cooling and compute capacity."
     },
     {
       "id": "scale",
       "title": "Size simulators",
-      "blurb": "Grow an animal until physics breaks it. Scaling laws, stress and failure modes."
+      "blurb": "Models of how size affects an animal’s structure and physiology."
     },
     {
       "id": "tools",
       "title": "Learning tools",
-      "blurb": "Small didactic simulations and thinking tools."
+      "blurb": "Interactive tools for calculus and decision-making."
     },
     {
       "id": "narrative",
       "title": "Narrative",
-      "blurb": "Stories told through interfaces."
+      "blurb": "Interactive fiction."
     },
     {
       "id": "elsewhere",

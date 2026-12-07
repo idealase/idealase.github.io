@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ArrowDial from '../components/ArrowDial.astro';
 import SiteCard from '../components/SiteCard.astro';
 import { families, sites, sitesIn, lastActive } from '../lib/sites';
 import { getCollection } from 'astro:content';
@@ -13,27 +14,30 @@ const chapters = (await getCollection('chapters')).sort((a, b) => b.data.order -
 const latest = chapters[0];
 ---
 <Base>
-  <section class="wrap hero">
-    <span class="eyebrow">Perth, Western Australia · since 2025</span>
-    <h1>Small worlds you can poke at.</h1>
-    <p class="lede">Games, simulations and experiments about how things work: data centres, delivery teams, giraffe necks, buckets of water. Almost all of it was built by describing it to coding agents and seeing what came back.</p>
-    <p class="links"><a href="/work/">See all the work</a><a href="/log/">Read how it happened</a></p>
+  <section class="wrap intro">
+    <div class="prose">
+      <h1>Games, simulations and writing</h1>
+      <p>I’m Brodie Sandford. I started this site in Perth in 2025 to learn front-end development. The arrow dial was my first component: a pointer, a circle and a bit of trigonometry.</p>
+      <p>Now I use the site to build simulations of things I want to understand. How do you keep a data centre running when power and cooling are both limited? What does a software delivery bottleneck look like if you can watch the work queue up?</p>
+      <p>Start with <a href="/work/">the project index</a> or <a href="/log/">the development log</a>.</p>
+    </div>
+    <ArrowDial />
   </section>
 
   <section class="wrap block" aria-labelledby="moving">
-    <h2 id="moving">Moving lately</h2>
+    <h2 id="moving">Projects in development and maintenance</h2>
     <div class="grid">
       {moving.map((site) => <SiteCard site={site} />)}
     </div>
   </section>
 
   <section class="wrap block" aria-labelledby="families">
-    <h2 id="families">Families</h2>
+    <h2 id="families">Browse by subject</h2>
     <ul class="families">
       {families.map((f) => (
         <li>
           <a href={`/work/#${f.id}`}>{f.title}</a>
-          <span class="count">{sitesIn(f.id).length}</span>
+          <span class="count">{sitesIn(f.id).length} projects</span>
           <p>{f.blurb}</p>
         </li>
       ))}
@@ -43,11 +47,7 @@ const latest = chapters[0];
   {latest && (
     <section class="wrap block" aria-labelledby="latest">
       <h2 id="latest">From the log</h2>
-      <a class="teaser" href={`/log/#${latest.id}`}>
-        <span class="eyebrow">{latest.data.period}</span>
-        <strong>{latest.data.title}</strong>
-        <span>Nine chapters, from a password page with deliberate backdoors to agents that ship a game several times a day.</span>
-      </a>
+      <p><a href={`/log/#${latest.id}`}>{latest.data.title}</a> · {latest.data.period}</p>
     </section>
   )}
 </Base>
@@ -62,16 +62,12 @@ const latest = chapters[0];
 </script>
 
 <style>
-  .hero { display: flex; flex-direction: column; gap: 1.1rem; padding-block: 2rem 3rem; }
-  .links { display: flex; gap: 1.5rem; flex-wrap: wrap; font-weight: 500; }
-  .block { display: flex; flex-direction: column; gap: 1.25rem; padding-block: 2rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
-  .families { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.25rem 2rem; }
-  .families li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 0.75rem; border-top: 1px solid var(--line); padding-top: 0.75rem; }
-  .families a { font-family: var(--display); font-weight: 500; font-size: 1.1rem; text-decoration: none; color: var(--fg); }
-  .families a:hover { color: var(--frost); }
-  .count { font-family: var(--mono); color: var(--muted); font-size: 0.85rem; }
-  .families p { grid-column: 1 / -1; color: var(--muted); font-size: 0.93rem; }
-  .teaser { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-left: 3px solid var(--frost); border-radius: 0 8px 8px 0; background: var(--surface); text-decoration: none; color: var(--muted); max-width: 46rem; }
-  .teaser strong { font-family: var(--display); font-size: 1.3rem; color: var(--fg); }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-bottom: 3rem; }
+  .block { padding-block: 2rem; }
+  .block h2 { padding-top: 1rem; margin-bottom: 1rem; border-top: 1px solid var(--frost); }
+  .families { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; }
+  .families li { border-bottom: 1px solid var(--line); padding-bottom: .8rem; }
+  .count { margin-left: .6rem; color: var(--muted); font-size: .85rem; }
+  .families p { margin-top: .2rem; }
+  @media (max-width: 700px) { .intro, .families { grid-template-columns: 1fr; } }
 </style>
