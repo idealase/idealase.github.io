@@ -5,7 +5,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = 'Brodie Sandford’s games, simulations and writing from Perth, Western Australia.' } = Astro.props;
+const { title, description = 'Games, simulations and writing from Perth, Western Australia.' } = Astro.props;
 const fullTitle = title ? `${title} · sandford.systems` : 'sandford.systems';
 const path = Astro.url.pathname;
 const nav = [
@@ -51,7 +51,7 @@ const canonical = new URL(path, Astro.site);
     </main>
     <footer class="site-foot">
       <div class="wrap foot">
-        <span>Brodie Sandford · Perth, Western Australia</span>
+        <span>Brodie · Perth, Western Australia</span>
         <a href="https://github.com/idealase/idealase.github.io">Source</a>
       </div>
     </footer>
