@@ -31,9 +31,8 @@ const short = (m: string) => ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 
 ---
 <Base title="Log" description="How sandford.systems came to be: a story in chapters, and a record that redraws itself from git history.">
   <section class="wrap head">
-    <span class="eyebrow">Log</span>
-    <h1>How this happened</h1>
-    <p class="lede">The story is written by hand. The record underneath it is read from the history of every repository listed here, and redrawn each week.</p>
+    <h1>Development log</h1>
+    <p class="lede">The chart counts work on the default branch of each listed repository. The notes below describe what changed and why.</p>
   </section>
 
   <section class="wrap record" aria-labelledby="record-h">
@@ -89,13 +88,13 @@ const short = (m: string) => ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 
   </section>
 
   <section class="wrap story" aria-labelledby="story-h">
-    <h2 id="story-h" class="sr">The story</h2>
+    <h2 id="story-h">Project notes</h2>
     <ol class="chapters">
       {rendered.map(({ c, Content }) => (
         <li id={c.id}>
-          <div class="when"><span class="num">{String(c.data.order).padStart(2, '0')}</span><span>{c.data.period}</span></div>
           <article class="prose">
-            <h2>{c.data.title}</h2>
+            <p class="date">{c.data.period}</p>
+            <h3>{c.data.title}</h3>
             <Content />
           </article>
         </li>
@@ -132,10 +131,9 @@ const short = (m: string) => ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 
   .shipped .where { color: var(--muted); font-size: 0.82rem; }
   .story { padding-block: 1rem; }
   .chapters { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .chapters > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding-block: 2.5rem; border-top: 1px solid var(--line); scroll-margin-top: 4.5rem; }
-  .chapters .when { display: flex; flex-direction: column; gap: 0.25rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
-  .chapters .num { font-family: var(--display); font-size: 2rem; color: var(--frost); line-height: 1; }
+  .chapters > li { padding-block: 1.75rem; border-top: 1px solid var(--line); scroll-margin-top: 4.5rem; }
+  .chapters h3 { font-size: 1.55rem; }
+  .chapters .date { color: var(--muted); font-size: .875rem; }
   .prose :global(p) { color: var(--fg); }
   .prose :global(em) { color: var(--frost); font-style: italic; }
-  @media (max-width: 640px) { .chapters > li { grid-template-columns: 1fr; gap: 0.75rem; } .chapters .when { flex-direction: row; align-items: baseline; gap: 0.75rem; } }
 </style>

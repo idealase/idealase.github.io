@@ -1,13 +1,11 @@
 ---
-title: First light
+title: The first homepage
 period: April to August 2025
 order: 1
 sites: [hub]
 ---
-The repository opened in April 2025 and the first pages that survive are from July: plain HTML for an about page, a documents page and an essay on food, lit by a little arrow visualisation and a cool-night palette that never really left.
+I opened the repository in April 2025. The first pages that survive are from July: an about page, a documents page and an essay on food. The cursor-following arrow dial was my first front-end component.
 
-A password-protected `private.html` arrived soon after, with its backdoors left in on purpose. It was never security; it was a story about security, and a place to hide things for people who went looking.
+In August I moved the site to React and TypeScript. I used hash routing so direct links would work on GitHub Pages without server rewrites. The month ended at 117 commits. I tried CodeQL, Snyk, secret scanning, OWASP ZAP and SonarCloud against the site to learn how the checks behave in a real repository.
 
-Then August happened. 117 commits in one month. The static pages became a React and TypeScript single-page app, routed through a hash so GitHub Pages would follow along without server rewrites. Three pull requests untangled the hybrid of old HTML and new React. CodeQL, Snyk, secret scanning, OWASP ZAP and SonarCloud were bolted on, which is a lot of guard dogs for a personal homepage, and was mostly the point.
-
-Most of that work was written by Copilot's coding agent from issues, one plan and one pull request at a time. The site was a playground, and the playground was the lesson: what happens if you describe a thing and let an agent build it?
+I used Copilot’s coding agent to work from issues and reviewed its pull requests one at a time. It gave me a way to practise specifying a change and checking that the result actually worked.

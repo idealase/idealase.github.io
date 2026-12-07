@@ -12,9 +12,9 @@
   --warn: #ebcb8b;
   --rest: #b48ead;
   --h0: #2a2e36; --h1: #2f4a56; --h2: #3e6b7c; --h3: #5e9cb3; --h4: #88c0d0;
-  --display: "Space Grotesk", system-ui, sans-serif;
-  --body: "IBM Plex Sans", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display: Georgia, "Times New Roman", serif;
+  --body: system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
@@ -34,29 +34,20 @@ body {
 a { color: var(--frost); text-underline-offset: 0.18em; }
 a:hover { color: var(--fg); }
 :focus-visible { outline: 2px solid var(--frost); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.35rem, 6vw, 4.5rem); letter-spacing: -0.01em; }
 h2 { font-size: 1.6rem; }
 h3 { font-size: 1.12rem; }
 p { margin: 0; }
 code { font-family: var(--mono); font-size: 0.9em; }
 .wrap {
-  width: 100%; max-width: 1040px; margin: 0 auto;
+  width: 100%; max-width: 1080px; margin: 0 auto;
   padding-left: max(20px, env(safe-area-inset-left, 0px));
   padding-right: max(20px, env(safe-area-inset-right, 0px));
 }
-.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--frost); }
 .lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
 .prose { display: flex; flex-direction: column; gap: 1rem; max-width: 66ch; }
 .stack { display: flex; flex-direction: column; gap: 1rem; }
-.pill {
-  display: inline-block; font-family: var(--mono); font-size: 0.7rem; line-height: 1.6;
-  padding: 0 0.5rem; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap;
-}
-.pill.active { color: var(--ok); }
-.pill.maintained { color: var(--frost); }
-.pill.resting { color: var(--rest); }
-.pill.archived { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
