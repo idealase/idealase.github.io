@@ -30,10 +30,10 @@
     let pointerX = 0;
     let pointerY = 0;
     new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(dial);
-    document.addEventListener('pointermove', (event) => {
-      if (!inView || reducedMotion.matches || event.pointerType === 'touch') return;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
+    const aim = (clientX: number, clientY: number) => {
+      if (!inView || reducedMotion.matches) return;
+      pointerX = clientX;
+      pointerY = clientY;
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
@@ -46,7 +46,20 @@
         needle.setAttribute('transform', `rotate(${degrees} 160 160)`);
         bearing.textContent = `${String(degrees).padStart(3, '0')}°`;
       });
+    };
+    // Desktop: follow the cursor. Touch has no hover, so the needle points at
+    // the last place a finger touched or dragged, and stays there, as the
+    // 2025 dial did. Touch drags are read from touch events, because the
+    // browser cancels touch pointer events once it starts scrolling.
+    document.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'touch') aim(event.clientX, event.clientY);
     }, { passive: true });
+    const onTouch = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (touch) aim(touch.clientX, touch.clientY);
+    };
+    document.addEventListener('touchstart', onTouch, { passive: true });
+    document.addEventListener('touchmove', onTouch, { passive: true });
   }
 </script>
 
