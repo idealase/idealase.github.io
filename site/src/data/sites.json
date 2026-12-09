@@ -48,7 +48,7 @@
       "repo": "idealase/deployfriday",
       "public": false,
       "started": "2026-11",
-      "blurb": "A small studio, a lane, and a town that just wants its parcels. A systems puzzle about software delivery.",
+      "blurb": "Run a software team. Decide who does what, how often to release and how much time to spend on maintenance. You can see work queue up at each stage.",
       "showTitles": true
     },
     {
@@ -71,7 +71,7 @@
       "repo": "idealase/littlesilicon",
       "public": false,
       "started": "2026-10",
-      "blurb": "A warm, animated isometric game about bringing a small data-centre campus to life."
+      "blurb": "Build a small data centre in an isometric browser game. Your first hall needs cooling before it can switch on, and a hot spell puts that cooling to the test."
     },
     {
       "slug": "wadandiwaugal",
