@@ -4,6 +4,6 @@ period: December 2026
 order: 9
 sites: [hub]
 ---
-By December the site index no longer matched what was running. Some simulations had never deployed and some older deploy workflows still referred to an obsolete branch. I inventoried the repositories and rebuilt the hub on Astro.
+When I checked the project links in December, I found a few simulations that had never gone live. Some older GitHub Actions workflows still pointed at a branch the projects no longer used. I went through the repos to see what was actually online, then rebuilt the hub in Astro.
 
-The project index, shared header and Log now read from one manifest. The chart above is generated from Git history; these notes give the context the commit counts can’t.
+I moved the site list into one file so the project index, shared header and log all use the same information. The chart above counts commits. These notes explain what I changed and why.
