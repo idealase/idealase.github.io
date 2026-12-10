@@ -30,7 +30,7 @@
     {
       "id": "narrative",
       "title": "Narrative",
-      "blurb": "Interactive fiction."
+      "blurb": "Interactive stories and illustrated sites."
     },
     {
       "id": "elsewhere",
@@ -196,6 +196,14 @@
       "public": true,
       "started": "2025-12",
       "blurb": "Map behaviours to outcomes and values, and find the high-leverage actions."
+    },
+    {
+      "slug": "wagtail-on-the-fence",
+      "title": "Wagtail on the Fence",
+      "family": "narrative",
+      "status": "maintained",
+      "url": "https://wagtail-on-the-fence.vercel.app/",
+      "blurb": "Meet Scout, a Willie Wagtail you can tap to interact with in a Perth backyard."
     },
     {
       "slug": "bolsard",
