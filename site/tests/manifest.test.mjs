@@ -20,10 +20,14 @@ test('slugs are unique', () => {
   assert.equal(new Set(slugs).size, slugs.length);
 });
 
-test('every site lives on sandford.systems over https', () => {
+test('every site has an approved HTTPS address', () => {
   for (const s of manifest.sites) {
     const u = new URL(s.url);
     assert.equal(u.protocol, 'https:', s.slug);
+    if (s.slug === 'wagtail-on-the-fence') {
+      assert.equal(s.url, 'https://wagtail-on-the-fence.vercel.app/', s.slug);
+      continue;
+    }
     assert.ok(u.host === 'sandford.systems' || u.host.endsWith('.sandford.systems'), `${s.slug}: ${u.host}`);
   }
 });
